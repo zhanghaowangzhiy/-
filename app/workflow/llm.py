@@ -38,7 +38,8 @@ class LLMService:
         self.settings = get_settings()
         self.api_key = self.settings.deepseek_api_key
         self.base_url = self.settings.deepseek_base_url
-        self.model = self.settings.deepseek_model
+        # 优先使用 llm_model，如果没有则用 deepseek_model
+        self.model = self.settings.llm_model or self.settings.deepseek_model
 
     async def generate_biography(self, title: str) -> Dict[str, Any]:
         """

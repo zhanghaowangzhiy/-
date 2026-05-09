@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     deepseek_base_url: str = "https://api.deepseek.com"
     deepseek_model: str = "deepseek-chat"
 
+    # LLM 模型配置（硅基流动用这个）
+    # 可选：Qwen/Qwen3.5-35B-A3B、deepseek-ai/DeepSeek-V3 等
+    llm_model: str = ""
+
     # 剪映 API
     jianying_api_key: str = ""
     jianying_api_secret: str = ""
