@@ -50,8 +50,9 @@ class LLMService:
         Returns:
             包含 content 和 title 的字典
         """
+        # 模拟模式：当没有 API Key 时返回模拟数据
         if not self.api_key:
-            raise ValueError("DeepSeek API key 未配置")
+            return self._generate_mock_biography(title)
 
         user_prompt = f"请为我介绍{title}的一生"
 
@@ -77,7 +78,75 @@ class LLMService:
             result = response.json()
 
             content = result["choices"][0]["message"]["content"]
-            return json.loads(content)
+            return self._extract_json_from_response(content)
+
+    def _generate_mock_biography(self, title: str) -> Dict[str, Any]:
+        """生成模拟传记数据（当 API Key 未配置时）"""
+        import random
+
+        # 历史人物模拟数据
+        mock_data = {
+            "武则天": {
+                "title": "武则天：中国历史上唯一的女皇帝",
+                "content": """武则天（624年－705年）于公元624年诞生于并州文水（今山西文水）。
+
+14岁，被唐太宗选入宫中，封为才人。
+31岁，与唐高宗李治相识，后入宫为昭仪。
+32岁，在感业寺出家为尼，后被高宗接入宫中。
+36岁，被册封为皇后，开始参与朝政。
+40岁，高宗患病，武则天开始临朝称制。
+60岁，唐高宗驾崩，武则天先后废立中宗、睿宗。
+67岁，武则天登基称帝，建立武周政权。
+73岁，被迫退位，唐中宗复位。
+81岁，武则天病逝于洛阳上阳宫。
+
+武则天是中国历史上唯一的正统女皇帝，开创了殿试、武举等制度，对后世产生了深远影响。"""
+            },
+            "秦始皇": {
+                "title": "秦始皇：千古一帝，统一六国",
+                "content": """秦始皇嬴政（前259年－前210年）于公元前259年诞生于赵国邯郸。
+
+13岁，继承秦王之位。
+22岁，开始亲政，平定嫪毐叛乱。
+39岁，统一六国，建立秦朝，自称"始皇帝"。
+40岁，实行书同文、车同轨，统一度量衡。
+42岁，修建万里长城以抵御匈奴。
+50岁，在东巡途中病逝于沙丘。
+
+秦始皇结束了春秋战国以来的诸侯割据局面，建立了中国历史上第一个大一统王朝。"""
+            },
+            "成吉思汗": {
+                "title": "成吉思汗：一代天骄，横扫欧亚",
+                "content": """成吉思汗铁木真（1162年－1227年）于1162年诞生于蒙古乞颜部。
+
+9岁，父亲被毒杀，部族离散。
+13岁，被仇敌追杀，艰难度日。
+18岁，迎回妻子孛尔帖。
+38岁，统一蒙古各部，建立大蒙古国。
+44岁，制定《成吉思汗法典》。
+52岁，发动西征，征服花刺子模。
+60岁，灭西夏。
+66岁，病逝于六盘山。
+
+成吉思汗建立了人类历史上版图最大的蒙古帝国，其后代建立了元朝。"""
+            }
+        }
+
+        # 检查是否有预设数据
+        for key, data in mock_data.items():
+            if key in title or title in key:
+                return data
+
+        # 通用模拟数据
+        return {
+            "title": f"{title}的传奇一生",
+            "content": f"""{title}是中国历史上一位重要的人物。
+
+早年，{title}展现出非凡的才能和智慧。
+中年，{title}在历史舞台上发挥了重要作用。
+晚年，{title}依然保持着卓越的领导力。
+{title}的一生充满了传奇色彩，为后世留下了宝贵的精神财富。"""
+        }
 
     def _extract_json_from_response(self, content: str) -> Dict[str, Any]:
         """从响应中提取 JSON"""

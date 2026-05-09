@@ -27,6 +27,8 @@ class VideoResult(BaseModel):
     """视频生成结果"""
     draft_id: str = Field(..., description="视频草稿ID")
     status: str = Field(..., description="生成状态")
+    video_path: Optional[str] = Field(None, description="视频文件路径")
+    video_url: Optional[str] = Field(None, description="视频访问URL")
     audio_url: Optional[str] = Field(None, description="音频URL")
     images: List[str] = Field(default_factory=list, description="使用的图片列表")
 

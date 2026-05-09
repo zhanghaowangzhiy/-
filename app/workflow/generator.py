@@ -99,6 +99,8 @@ class BiographyWorkflow:
             result.video = VideoResult(
                 draft_id=draft_id,
                 status="completed",
+                video_path=draft_result.get("video_path"),
+                video_url=draft_result.get("video_url"),
                 audio_url=result.audio_url,
                 images=[img.url for img in result.images]
             )
