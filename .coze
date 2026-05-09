@@ -1,0 +1,12 @@
+[project]
+sub_id = "1210e8a0"
+name = "biography-video-generator"
+requires = ["python-3.11"]
+
+[deploy]
+build = ["bash", "scripts/deploy-build.sh"]
+run = ["bash", "scripts/deploy-run.sh"]
+
+[deploy.profile]
+kind = "service"
+flavor = "agent"
