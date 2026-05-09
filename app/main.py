@@ -18,8 +18,9 @@ from app.models import (
 )
 from app.workflow.generator import biography_workflow
 
-# 输出目录
-OUTPUT_DIR = Path("/workspace/projects/outputs")
+# 从配置读取输出目录
+settings = get_settings()
+OUTPUT_DIR = Path(settings.output_dir)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 配置日志

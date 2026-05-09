@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     port: int = 8080
     log_level: str = "info"
 
+    # 视频输出目录
+    output_dir: str = "/workspace/projects/outputs"
+
 
 @lru_cache
 def get_settings() -> Settings:

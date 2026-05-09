@@ -11,20 +11,16 @@ from datetime import datetime
 from app.config import get_settings
 
 
-# 默认视频输出目录
-DEFAULT_OUTPUT_DIR = Path("/workspace/projects/outputs")
-DEFAULT_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-
 class JianyingService:
     """剪映 API 服务"""
 
-    def __init__(self, output_dir: Optional[Path] = None):
+    def __init__(self):
         self.settings = get_settings()
         self.api_key = self.settings.jianying_api_key
         self.api_secret = self.settings.jianying_api_secret
         self.api_url = self.settings.jianying_api_url
-        self.output_dir = output_dir or DEFAULT_OUTPUT_DIR
+        # 从配置读取输出目录
+        self.output_dir = Path(self.settings.output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
     async def create_draft(
